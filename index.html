@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-site="name">Ferta Ball</title>
+  <meta name="description" content="Футбол для детей 6–14 лет в Шишли. Тренировки на русском языке по вторникам и пятницам. Старт — 1 февраля.">
+  <meta name="theme-color" content="#0E140F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap&subset=cyrillic">
+  <link rel="preload" as="image" href="assets/img/v4/stadium-night-1200.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/final.css">
+  <script>
+    /* Шкала: от 1280 px страница целиком увеличивается — на 1920 она та же, что на 1280, в 1.5 раза крупнее.
+       Пока окно невысокое (ультраширокий монитор), увеличение ограничено высотой. Ниже 1280 px — 1. */
+    (function () {
+      var root = document.documentElement;
+      function fit() {
+        var w = root.clientWidth, h = window.innerHeight;
+        var z = w >= 1280 ? Math.max(1, Math.min(w / 1280, h / 560)) : 1;
+        root.style.setProperty('--z', z.toFixed(4));
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      document.addEventListener('DOMContentLoaded', fit);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Иконки Lucide (ISC) встроенным спрайтом: по file:// внешний assets/img/icons.svg#… не грузится. -->
+  <svg class="va-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></g></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g></symbol>
+    <symbol id="i-languages" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></g></symbol>
+    <symbol id="i-package-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></g></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
+    <!-- Фишка-конус для расписания: техника DESIGN.md §7, без штрихов движения. -->
+    <symbol id="va-cone" viewBox="0 0 120 112">
+      <ellipse cx="60" cy="104" rx="52" ry="6" fill="#DCE0D6"/>
+      <rect x="14" y="88" width="92" height="14" rx="6" fill="#C6F24E" stroke="#0E140F" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <path d="M53 12 Q60 6 67 12 L92 90 L28 90 Z" fill="#C6F24E" stroke="#0E140F" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <path d="M43 46 L77 46 L82 64 L38 64 Z" fill="#FFFFFF" stroke="#0E140F" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    </symbol>
+  </svg>
+
+  <header class="nav va-nav">
+    <a class="nav__logo va-logo" href="#hero" data-site="name">Ferta Ball</a>
+    <ul class="nav__links">
+      <li><a href="#schedule">Расписание</a></li>
+      <li><a href="#price">Цена</a></li>
+      <li><a href="#coach">Тренер</a></li>
+    </ul>
+    <a class="btn-primary nav__cta" href="#signup" data-origin><span>Записаться</span><span class="btn-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
+  </header>
+
+  <main>
+    <!-- 1. Первый экран (версия A): ночной стадион, малыш с мячом справа -->
+    <section id="hero" class="va-hero">
+      <div class="va-hero__photo" aria-hidden="true">
+        <img src="assets/img/v4/stadium-night-1200.webp"
+             srcset="assets/img/v4/stadium-night-1200.webp 1200w, assets/img/stock/stadium-night.webp 2400w"
+             sizes="(min-aspect-ratio: 3/2) 100vw, 150vh"
+             alt="" width="2400" height="1608" fetchpriority="high" decoding="async">
+      </div>
+
+      <div class="container va-hero__stage">
+        <div class="va-hero__text">
+          <h1 class="display va-display"><span class="line-1"><span class="va-line">Стань</span></span> <span class="line-2"><span class="va-line">футболистом</span></span></h1>
+          <!-- Каждое предложение — своей строкой. -->
+          <p class="va-hero__lead"><span>Футбол для детей <span class="va-nw">6–14 лет</span> в&nbsp;Шишли.</span> <span>Тренировки на русском языке по вторникам и пятницам.</span> <span>Старт&nbsp;— 1&nbsp;февраля.</span></p>
+          <p class="va-hero__cta"><a class="btn-primary" href="#signup" data-origin><span>Записаться на пробную</span><span class="btn-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a></p>
+        </div>
+
+        <div class="va-kid" aria-hidden="true">
+          <img class="va-kid__img" src="assets/img/vA/kid-4-640.webp"
+               srcset="assets/img/vA/kid-4-640.webp 640w, assets/img/kids/kid-4.webp 1338w"
+               sizes="(min-width: 1280px) 50vh, (min-width: 960px) 34vh, 62vw"
+               alt="" width="1338" height="2000" decoding="async">
+          <!-- Мяч у ноги: отсюда начинается пунктир передачи к форме (из-под мяча). -->
+          <i class="va-kid__ball" data-pass-start></i>
+        </div>
+      </div>
+
+      <!-- 1a. Три блока: полоса внизу первого экрана -->
+      <div class="va-strip">
+        <div class="container va-strip__in">
+          <article class="va-fact">
+            <span class="va-fact__icon"><svg class="icon" aria-hidden="true"><use href="#i-languages"/></svg></span>
+            <div>
+              <h2 class="h3">На русском</h2>
+              <p>Тренер объясняет на родном языке — ребёнок понимает каждое упражнение.</p>
+            </div>
+          </article>
+          <article class="va-fact">
+            <span class="va-fact__icon"><svg class="icon" aria-hidden="true"><use href="#i-package-check"/></svg></span>
+            <div>
+              <h2 class="h3">Всё включено</h2>
+              <p>Мячи, инвентарь и площадка уже в цене. Нужна только спортивная форма.</p>
+            </div>
+          </article>
+          <article class="va-fact">
+            <span class="va-fact__icon"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span>
+            <div>
+              <h2 class="h3">Пробная бесплатно</h2>
+              <p>Первая тренировка ничего не стоит — приходите познакомиться.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Об академии (версия A): слева схема с розыгрышем при прокрутке, справа текст -->
+    <section id="about" class="va-screen va-about">
+      <div class="container va-about__grid">
+        <figure class="va-scheme" aria-hidden="true">
+          <svg class="va-scheme__svg" viewBox="0 0 400 540" focusable="false">
+            <defs>
+              <mask id="va-m-p1" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="540"><path class="va-draw" data-for="p1" d="M200 112 Q140 120 96 200"/></mask>
+              <mask id="va-m-ra" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="540"><path class="va-draw" data-for="ra" d="M80 192 C72 250 74 310 96 346"/></mask>
+              <mask id="va-m-rb" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="540"><path class="va-draw" data-for="rb" d="M312 176 C318 260 280 340 236 398"/></mask>
+              <mask id="va-m-p2" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="540"><path class="va-draw" data-for="p2" d="M112 356 Q160 344 214 408"/></mask>
+              <mask id="va-m-shot" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="540"><path class="va-draw" data-for="shot" d="M214 408 L202 498"/></mask>
+              <clipPath id="va-goal-clip"><rect x="170" y="512" width="60" height="16"/></clipPath>
+            </defs>
+
+            <!-- Разметка половины поля -->
+            <g class="va-scheme__field">
+              <rect x="16" y="16" width="368" height="496" rx="6"/>
+              <path d="M130 16 A70 70 0 0 0 270 16"/>
+              <rect x="92" y="388" width="216" height="124"/>
+              <rect x="146" y="468" width="108" height="44"/>
+              <path d="M157.7 388 A64 64 0 0 1 242.3 388"/>
+              <path d="M16 500 A12 12 0 0 1 28 512"/>
+              <path d="M384 500 A12 12 0 0 0 372 512"/>
+            </g>
+            <circle class="va-scheme__spot" cx="200" cy="16" r="4.5"/>
+            <circle class="va-scheme__spot" cx="200" cy="436" r="4.5"/>
+            <g class="va-scheme__goal">
+              <rect class="va-scheme__net" x="170" y="512" width="60" height="16" rx="2"/>
+              <g clip-path="url(#va-goal-clip)"><path d="M180 512 V528 M190 512 V528 M200 512 V528 M210 512 V528 M220 512 V528 M170 520 H230"/></g>
+              <rect x="170" y="512" width="60" height="16" rx="2" fill="none"/>
+            </g>
+
+            <!-- Соперники -->
+            <g class="va-scheme__x">
+              <path d="M152 258 L166 272 M166 258 L152 272"/>
+              <path d="M244 254 L258 268 M258 254 L244 268"/>
+              <path d="M232 472 L246 486 M246 472 L232 486"/>
+            </g>
+
+            <!-- План: передачи сплошной линией, забеги — пунктиром -->
+            <path class="va-plan va-plan--pass" mask="url(#va-m-p1)" d="M200 112 Q140 120 96 200"/>
+            <path class="va-plan va-plan--run" mask="url(#va-m-ra)" d="M80 192 C72 250 74 310 96 346"/>
+            <path class="va-plan va-plan--run" mask="url(#va-m-rb)" d="M312 176 C318 260 280 340 236 398"/>
+            <path class="va-plan va-plan--pass" mask="url(#va-m-p2)" d="M112 356 Q160 344 214 408"/>
+            <path class="va-plan va-plan--pass" mask="url(#va-m-shot)" d="M214 408 L202 498"/>
+            <g class="va-heads"></g>
+
+            <!-- Откуда стартуют игроки -->
+            <circle class="va-ghost" cx="80" cy="192" r="14"/>
+            <circle class="va-ghost" cx="312" cy="176" r="14"/>
+
+            <!-- Игроки и мяч: в разметке — конечное положение, сцену ведёт final.js -->
+            <g class="va-chip" data-path="ra" transform="translate(96 346)"><circle r="14"/></g>
+            <g class="va-chip" data-path="rb" transform="translate(236 398)"><circle r="14"/></g>
+            <g class="va-chip" transform="translate(200 96)"><circle r="14"/></g>
+            <g class="va-ball" transform="translate(200 519)">
+              <circle r="8"/>
+              <path d="M0 -3.4 L3.2 -1 L2 2.8 L-2 2.8 L-3.2 -1 Z"/>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="va-about__text">
+          <h2 class="h2 va-h2">Об академии</h2>
+          <p class="va-phrase">Футбол, в котором ребёнок растёт — на поле и вне его.</p>
+          <p class="va-about__body"><span data-site="name">Ferta Ball</span> — детская футбольная академия в Шишли для русскоязычных детей 6–14 лет. Занятия идут на русском языке, в четырёх группах по возрасту: каждый тренируется с ровесниками и в своём темпе.</p>
+          <p class="va-about__body">На тренировках дети развивают технику, скорость, координацию и игровое мышление. А ещё учатся играть в команде, держать слово и не сдаваться после ошибки.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Группы и расписание (версия A): лесенка; фишки — в конце секции -->
+    <section id="schedule" class="va-screen va-schedule">
+      <!-- Газон отдельной полосой сверху (как в версии B) -->
+      <div class="va-turf" aria-hidden="true"><img src="assets/img/v4/grass-lines-1200.webp" srcset="assets/img/v4/grass-lines-1200.webp 1200w, assets/img/stock/grass-lines.webp 2400w" sizes="130vw" alt="" width="2400" height="1600" decoding="async"></div>
+      <div class="container">
+        <div class="va-schedule__head">
+          <h2 class="h2 va-h2" id="va-schedule-title">Группы и расписание</h2>
+          <p class="va-schedule__sub">Четыре группы по возрасту — ребёнок тренируется с ровесниками.</p>
+        </div>
+
+        <div class="va-ladder-wrap">
+          <table class="va-ladder" aria-labelledby="va-schedule-title">
+            <colgroup><col class="va-ladder__col-age"><col><col class="va-ladder__col-days"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Возраст</th>
+                <th scope="col" class="va-ladder__axis"><span class="va-ladder__axis-label">Время</span><span class="va-ticks" aria-hidden="true"><span>17:00</span><span>18:00</span><span>19:00</span><span>20:00</span><span>21:00</span></span></th>
+                <th scope="col">Дни</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">6–8 <span>лет</span></th><td class="va-ladder__track"><span class="va-ladder__bar">17:00–18:00</span></td><td class="va-ladder__days"><abbr class="day" title="вторник">Вт</abbr><abbr class="day" title="пятница">Пт</abbr></td></tr>
+              <tr><th scope="row">8–10 <span>лет</span></th><td class="va-ladder__track"><span class="va-ladder__bar">18:00–19:00</span></td><td class="va-ladder__days"><abbr class="day" title="вторник">Вт</abbr><abbr class="day" title="пятница">Пт</abbr></td></tr>
+              <tr><th scope="row">10–12 <span>лет</span></th><td class="va-ladder__track"><span class="va-ladder__bar">19:00–20:00</span></td><td class="va-ladder__days"><abbr class="day" title="вторник">Вт</abbr><abbr class="day" title="пятница">Пт</abbr></td></tr>
+              <tr><th scope="row">12–14 <span>лет</span></th><td class="va-ladder__track"><span class="va-ladder__bar">20:00–21:00</span></td><td class="va-ladder__days"><abbr class="day" title="вторник">Вт</abbr><abbr class="day" title="пятница">Пт</abbr></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="va-schedule__note">Занятия два раза в неделю — во вторник и пятницу, по одному часу. Время закреплено за группой, поэтому его легко совместить со школой. Первая тренировка — 1&nbsp;февраля.</p>
+
+        <!-- Земля секции: фишки стоят под отметками часов 17…21, ниже текста. -->
+        <div class="va-ground">
+          <div class="va-cones" aria-hidden="true">
+            <svg class="va-cone" style="--i:0"><use href="#va-cone"/></svg>
+            <svg class="va-cone" style="--i:1"><use href="#va-cone"/></svg>
+            <svg class="va-cone" style="--i:2"><use href="#va-cone"/></svg>
+            <svg class="va-cone" style="--i:3"><use href="#va-cone"/></svg>
+            <svg class="va-cone" style="--i:4"><use href="#va-cone"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Стоимость (основа B, размеры A): ценник под углом, подросток в белом, линии от фигуры к подписям -->
+    <section id="price" class="va-screen vb-price">
+      <div class="container vb-price__grid">
+        <div class="vb-price__offer">
+          <h2 class="h2 va-h2">Стоимость</h2>
+          <div class="vb-tag">
+            <div class="vb-tag__face">
+              <p class="vb-tag__sum"><span class="vb-tag__num">5000 TRY</span> <span class="vb-tag__per">в месяц.</span></p>
+            </div>
+            <p class="vb-sticker"><span>Первая тренировка — бесплатная.</span></p>
+          </div>
+          <p class="vb-price__text">Это две тренировки в неделю с опытным тренером: здоровье, сила и уверенность ребёнка растут с каждым занятием. Мячи, инвентарь и площадка уже включены — покупать ничего не нужно, достаточно спортивной формы.</p>
+          <p class="vb-price__cta"><a class="btn-primary" href="#signup" data-origin><span>Записаться на пробную</span><span class="btn-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a></p>
+        </div>
+
+        <div class="vb-price__kid" data-vb-reveal>
+          <div class="fx-kid">
+            <img class="fx-kid__img" src="assets/img/kids/kid-2.webp" alt="" width="1792" height="2000" loading="lazy" decoding="async">
+            <!-- Линии от фигуры к подписям: координаты — в долях кадра 1792 × 2000 (viewBox 896 × 1000). -->
+            <svg class="fx-kid__lines" viewBox="0 0 896 1000" aria-hidden="true" focusable="false">
+              <path class="fx-line fx-line--1" d="M170 205 L246 215"/>
+              <path class="fx-line fx-line--2" d="M188 450 L304 452"/>
+              <path class="fx-line fx-line--3" d="M452 905 Q640 1040 762 958"/>
+              <circle class="fx-dot fx-dot--1" cx="246" cy="215" r="7"/>
+              <circle class="fx-dot fx-dot--2" cx="304" cy="452" r="7"/>
+              <circle class="fx-dot fx-dot--3" cx="762" cy="958" r="7"/>
+            </svg>
+            <h3 class="sr-only">Что входит</h3>
+            <ul class="vb-gets">
+              <li class="vb-get vb-get--1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Тренировки с опытным тренером</span></li>
+              <li class="vb-get vb-get--2"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Развитие техники, скорости и координации</span></li>
+              <li class="vb-get vb-get--3"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Мячи, инвентарь и площадка</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Как записаться (версия A), две части: слева заголовок и контакты, справа описание и форма -->
+    <section id="signup" class="va-screen va-signup">
+      <div class="container va-signup__grid">
+        <div class="va-signup__side">
+          <h2 class="h2 va-h2">Как записаться</h2>
+          <div class="va-contacts">
+            <a class="contact-card va-contact va-contact--wa" data-link="whatsapp" href="https://wa.me/905516396464"><span class="contact-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg></span><span><span class="contact-card__label">WhatsApp</span><span class="contact-card__value" data-site="phone">+90 551 639 64 64</span></span></a>
+            <a class="contact-card va-contact" data-link="telegram" href="https://t.me/+905516396464"><span class="contact-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></span><span><span class="contact-card__label">Telegram</span><span class="contact-card__value" data-site="phone">+90 551 639 64 64</span></span></a>
+            <a class="contact-card va-contact" data-link="phone" href="tel:+905516396464"><span class="contact-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="contact-card__label">Телефон</span><span class="contact-card__value" data-site="phone">+90 551 639 64 64</span></span></a>
+            <a class="contact-card va-contact" data-link="instagram" href="https://instagram.com/mamed_istanbul"><span class="contact-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></span><span><span class="contact-card__label">Instagram</span><span class="contact-card__value" data-site="instagram">@mamed_istanbul</span></span></a>
+            <a class="contact-card va-contact va-contact--wide" data-link="map" href="https://www.google.com/maps/search/?api=1&amp;query=Cumhuriyet%2C%20Abide-i%20H%C3%BCrriyet%20Cd%20No%3A17%2C%2034380%20%C5%9Ei%C5%9Fli%2F%C4%B0stanbul"><span class="contact-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span><span class="contact-card__label">Адрес</span><span class="contact-card__value" data-site="address">Cumhuriyet, Abide-i Hürriyet Cd No:17, 34380 Şişli/İstanbul</span></span></a>
+          </div>
+        </div>
+
+        <div class="va-signup__main">
+          <div class="va-signup__head">
+            <p class="va-signup__lead">Заполните форму — откроется WhatsApp с готовым сообщением. Или свяжитесь с нами напрямую.</p>
+            <p class="va-signup__start"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Старт тренировок и набора — 1 февраля.</span></p>
+          </div>
+
+          <!-- Пунктир с первого экрана приходит к блоку формы и кончается перед ним. -->
+          <form class="va-form" data-wa-form data-pass-end novalidate>
+            <div class="field">
+              <label class="field__label" for="f-parent">Имя родителя</label>
+              <input class="field__input" id="f-parent" name="parent" type="text" autocomplete="name" required>
+              <p class="field__error" data-error-for="parent"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-child">Имя ребёнка <small>— необязательно</small></label>
+              <input class="field__input" id="f-child" name="child" type="text" autocomplete="off">
+            </div>
+            <div class="field va-form__wide">
+              <label class="field__label" for="f-group">Группа</label>
+              <select class="field__input" id="f-group" name="group" required>
+                <option value="">Выберите группу</option>
+                <option value="6-8">6–8 лет · 17:00</option>
+                <option value="8-10">8–10 лет · 18:00</option>
+                <option value="10-12">10–12 лет · 19:00</option>
+                <option value="12-14">12–14 лет · 20:00</option>
+              </select>
+              <p class="field__error" data-error-for="group"></p>
+            </div>
+            <button class="btn-primary btn-primary--block va-form__wide va-submit" type="submit" data-origin><span>Отправить в WhatsApp</span><span class="btn-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></button>
+            <p class="field__status va-form__wide" data-wa-status hidden>Открываем WhatsApp. Если он не открылся, напишите на +90 551 639 64 64.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Тренер (версия A): слева текст, справа фото -->
+    <section id="coach" class="va-screen va-coach">
+      <div class="container va-coach__grid">
+        <div class="va-coach__text">
+          <h2 class="h2 va-h2">Тренер</h2>
+          <p class="va-coach__name">Иван Иванович Иванов</p>
+          <p class="va-coach__bio">Иван Иванович Иванов — футбольный тренер. 22 года в футболе, 8 лет тренерского опыта. Специализируется на развитии техники, скорости, координации и игрового мышления у детей. Находит подход к каждому ребёнку и помогает уверенно развиваться на поле.</p>
+          <dl class="va-coach__stats">
+            <div class="va-stat"><dt><span class="va-stat__num">22</span> года</dt><dd>в футболе</dd></div>
+            <div class="va-stat"><dt><span class="va-stat__num">8</span> лет</dt><dd>тренерского опыта</dd></div>
+          </dl>
+        </div>
+        <figure class="va-coach__photo">
+          <img src="assets/img/vA/coach-720.webp"
+               srcset="assets/img/vA/coach-720.webp 720w, assets/img/coach/coach.webp 1200w"
+               sizes="(min-width: 1280px) 45vh, (min-width: 960px) 430px, 86vw"
+               alt="Тренер Иван Иванович Иванов на поле" width="1200" height="1800" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Финал (версия B, ниже по высоте): центр поля — с него начинается игра -->
+  <footer class="vb-final">
+    <svg class="vb-final__pitch" aria-hidden="true" focusable="false" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+      <path class="vb-final__half" d="M500 -10 V110 M500 490 V610"/>
+      <circle class="vb-final__ring" data-vb-draw cx="500" cy="300" r="190" pathLength="100"/>
+    </svg>
+    <div class="container vb-final__grid">
+      <div class="vb-final__center">
+        <p class="vb-final__name" data-site="name">Ferta Ball</p>
+        <p class="vb-final__cta"><a class="btn-primary" href="#signup" data-origin><span>Записаться на пробную</span><span class="btn-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a></p>
+      </div>
+      <ul class="vb-final__links">
+        <li><a data-link="phone" href="tel:+905516396464"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-site="phone">+90 551 639 64 64</span></a></li>
+        <li><a data-link="whatsapp" href="https://wa.me/905516396464"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg><span>WhatsApp</span></a></li>
+        <li><a data-link="telegram" href="https://t.me/+905516396464"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span>Telegram</span></a></li>
+        <li><a data-link="instagram" href="https://instagram.com/mamed_istanbul"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg><span data-site="instagram">@mamed_istanbul</span></a></li>
+      </ul>
+      <div class="vb-final__place">
+        <a data-link="map" href="https://www.google.com/maps/search/?api=1&amp;query=Cumhuriyet%2C%20Abide-i%20H%C3%BCrriyet%20Cd%20No%3A17%2C%2034380%20%C5%9Ei%C5%9Fli%2F%C4%B0stanbul"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-site="address">Cumhuriyet, Abide-i Hürriyet Cd No:17, 34380 Şişli/İstanbul</span></a>
+        <div data-legal></div>
+        <p class="vb-final__note">Фото иллюстративные</p>
+        <p class="vb-final__copy">© 2026 <span data-site="name">Ferta Ball</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+  <script src="assets/final.js" defer></script>
+</body>
+</html>

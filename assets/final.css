@@ -1,0 +1,1304 @@
+/*
+ * Итоговая версия — один сайт из версий A и B (заметки заказчика 2026-12-05).
+ * Секции 1, 2, 3, 5, 6 — из A (assets/vA.css) с правками заказчика; 4 «Стоимость» — основа B
+ * (assets/vB.css) с высотой секции и заголовком A; 7 «Финал» — из B, ниже по высоте.
+ * Имена классов сохранены из исходников (va-… — версия A, vb-… — версия B), чтобы их было легко сличить.
+ *
+ * Шкала считается от ноутбука 1280 × 720 (в окне браузера ~1280 × 633): на десктопе каждая
+ * секция — один экран. От 1280 px вся страница увеличивается целиком (zoom на <html>, множитель
+ * --z ставит скрипт в <head> index.html): на 1920 × 969 она та же, что на 1280, в 1.5 раза крупнее.
+ * Поэтому единицы окна здесь только через --vw / --vh / --svh: они делят vw/vh на --z
+ * (под zoom браузер сам умножает их обратно), и «секция = экран» остаётся ровно экраном.
+ */
+
+:root {
+  --z: 1;
+  --vw: calc(1vw / var(--z));
+  --vh: calc(1vh / var(--z));
+  --svh: calc(1svh / var(--z));
+  --va-ease: cubic-bezier(.16, 1, .3, 1);
+  /* Над секцией — место под капсулу навигации. */
+  --va-top: calc(var(--nav-h) + 12px + 24px);
+  --va-bottom: 56px;
+  /* Финал (версия B): газон в полоску. */
+  --vb-field: #1D5A2F;
+  --vb-field-2: #22653A;
+  --vb-on-field: #FFFFFF;
+  --vb-on-field-muted: #D5E6D7;
+  --vb-pitch-line: rgb(255 255 255 / .9);
+  --vb-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Якоря ведут ровно к началу секции: место под шапку секции оставляют сами. */
+html {
+  zoom: var(--z);
+  scroll-padding-top: 0;
+  /* Место под полосу прокрутки занято всегда: ширина для --z не скачет, когда полоса появляется. */
+  scrollbar-gutter: stable;
+}
+body { min-height: calc(100 * var(--vh)); }
+
+.va-nw { white-space: nowrap; }
+
+.va-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Шкала: меньше, чем в v1–v4 ---------- */
+
+.va-h2 {
+  font-size: clamp(32px, calc(8.6 * var(--vw)), 40px);
+  line-height: 1;
+}
+
+.va-phrase {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  max-width: 30ch;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --va-top: calc(var(--nav-h) + 12px + clamp(12px, calc(3 * var(--vh)), 40px));
+    --va-bottom: clamp(24px, calc(5 * var(--vh)), 64px);
+  }
+  body { font-size: 16px; }
+  .va-h2 { font-size: clamp(32px, min(calc(3.2 * var(--vw)), calc(6.6 * var(--vh))), 52px); }
+  .va-phrase { font-size: clamp(20px, min(calc(2 * var(--vw)), calc(4.2 * var(--vh))), 30px); }
+}
+
+/* Секция = экран (на телефоне — обычный поток). */
+.va-screen {
+  position: relative;
+  padding-top: 84px;
+  padding-bottom: 56px;
+}
+.va-screen > .container { position: relative; z-index: 2; }
+
+@media (min-width: 960px) {
+  .va-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100 * var(--vh));
+    min-height: calc(100 * var(--svh));
+    padding-top: var(--va-top);
+    padding-bottom: var(--va-bottom);
+  }
+  .va-screen > .container { width: 100%; }
+}
+
+/* ---------- Шапка: логотип — размер B; ссылки чуть заметнее, чем в A ---------- */
+
+.nav__logo.va-logo { font-size: 24px; letter-spacing: .03em; }
+@media (min-width: 960px) { .nav__logo.va-logo { font-size: 30px; } }
+.va-logo:hover { color: var(--grey); }
+.va-nav .nav__links a { font-size: 16px; font-weight: 600; color: var(--ink); }
+
+/* ---------- 1. Первый экран ---------- */
+
+.va-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(-1 * (var(--nav-h) + 12px));
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.va-hero :focus-visible { outline-color: var(--lime); }
+
+.va-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.va-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  transform-origin: 50% 30%;
+}
+/* Затемнение: слева плотнее — там текст (контраст ≥ 4.5:1), справа стадион виден. */
+.va-hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(14 20 15 / .55) 0%, rgb(14 20 15 / .35) 40%, rgb(14 20 15 / .78) 100%);
+}
+
+.va-hero__stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  padding-top: calc(var(--nav-h) + 12px + 32px);
+}
+
+.va-display {
+  --display-room: calc(min(calc(100 * var(--vw)), var(--container)) - 2 * var(--gutter));
+  color: var(--on-dark);
+}
+.va-line {
+  display: inline-block;
+  animation: va-rise 600ms var(--ease-out) both;
+}
+.va-display .line-2 .va-line { animation-delay: 80ms; }
+@keyframes va-rise {
+  from { opacity: 0; transform: translateY(.45em); }
+}
+
+.va-hero__lead {
+  margin-top: 20px;
+  max-width: 36ch;
+  color: var(--on-dark);
+  text-shadow: 0 1px 12px rgb(14 20 15 / .6);
+}
+.va-hero__lead > span { display: block; }
+.va-hero__cta { margin-top: 28px; }
+
+/* Фигура: коробка ровно по кадру 1338 × 2000. */
+.va-kid {
+  position: relative;
+  justify-self: end;
+  height: 360px;
+  aspect-ratio: 1338 / 2000;
+  margin: 24px 4% -36px 0;
+  pointer-events: none;
+  animation: va-kid-in 700ms var(--va-ease) 120ms both;
+}
+.va-kid__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgb(0 0 0 / .35));
+}
+/* Центр мяча в кадре: 26.5 % по ширине, 90 % по высоте. */
+.va-kid__ball {
+  position: absolute;
+  left: 26.5%;
+  top: 90%;
+  width: 2px;
+  height: 2px;
+}
+@keyframes va-kid-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+/* Три блока: полоса --paper со скруглённым верхом (v1, вёрстка из v1-hero). */
+.va-strip {
+  position: relative;
+  z-index: 1;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+}
+.va-strip__in { display: grid; gap: 8px; }
+
+.va-fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px;
+  margin-inline: -12px;
+  border-radius: var(--radius-card);
+  transition: background-color var(--t-card) ease-out;
+}
+.va-fact .h3 { font-size: 19px; }
+.va-fact p { margin-top: 4px; color: var(--grey); font-size: 14px; line-height: 1.45; max-width: 34ch; }
+.va-fact__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  transition: background-color var(--t-card) ease-out, transform var(--t-card) var(--va-ease);
+}
+.va-fact__icon .icon { width: 20px; height: 20px; }
+/* Ховер: блок подсвечивается, круг иконки заливается и поворачивается. */
+.va-fact:hover { background: var(--chalk); }
+.va-fact:hover .va-fact__icon { background: var(--lime); transform: rotate(-8deg); }
+
+@media (min-width: 640px) {
+  .va-kid { height: 440px; margin-right: 10%; }
+}
+
+@media (min-width: 960px) {
+  .va-hero { min-height: calc(100 * var(--vh)); min-height: calc(100 * var(--svh)); }
+  .va-hero__photo::after {
+    background:
+      linear-gradient(90deg, rgb(14 20 15 / .82) 0%, rgb(14 20 15 / .62) 42%, rgb(14 20 15 / .2) 72%, rgb(14 20 15 / .35) 100%),
+      linear-gradient(180deg, rgb(14 20 15 / .45) 0%, transparent 30%, transparent 70%, rgb(14 20 15 / .5) 100%);
+  }
+  .va-hero__stage {
+    flex: 1;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    padding-top: calc(var(--nav-h) + 12px + 16px);
+    padding-bottom: 32px;
+  }
+  .va-hero__text { grid-column: 1; grid-row: 1; }
+  /* Размер главной надписи — как в версии B. */
+  .va-display {
+    --display-room: calc((min(calc(100 * var(--vw)), var(--container)) - 2 * var(--gutter)) * .58);
+    font-size: min(104px, calc(12.2 * var(--vh)), calc((min(calc(100 * var(--vw)), var(--container)) - 2 * var(--gutter) - var(--gap)) / 2 / 7.45));
+  }
+  .va-hero__lead { margin-top: clamp(16px, calc(3 * var(--vh)), 28px); max-width: none; font-size: 17px; }
+  .va-hero__cta { margin-top: clamp(20px, calc(4 * var(--vh)), 36px); }
+
+  /* Малыш стоит на полосе трёх блоков: ноги заходят на неё на 40 px. */
+  .va-kid {
+    position: absolute;
+    right: calc(var(--gutter) + 2%);
+    bottom: -40px;
+    height: calc(100% - var(--nav-h) - 12px + 24px);
+    max-height: 760px;
+    margin: 0;
+  }
+
+  .va-strip { padding-top: clamp(20px, calc(3.4 * var(--vh)), 32px); padding-bottom: clamp(20px, calc(3.4 * var(--vh)), 32px); }
+  .va-strip__in {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    /* Правая треть полосы — земля под малышом. */
+    padding-right: calc((min(calc(100 * var(--vw)), var(--container)) - 2 * var(--gutter)) * .3);
+  }
+}
+
+@media (min-width: 1200px) {
+  .va-strip__in { padding-right: calc((min(calc(100 * var(--vw)), var(--container)) - 2 * var(--gutter)) * .32); }
+}
+
+/* Прокрутка первого экрана: стадион чуть приближается, малыш поднимается навстречу. */
+@keyframes va-photo { to { transform: scale(1.08) translateY(3%); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
+    .va-hero { view-timeline: --va-hero block; }
+    .va-hero__photo img {
+      animation: va-photo 1ms linear both;
+      animation-timeline: --va-hero;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+  }
+}
+
+/* ---------- Пунктир передачи (рисует final.js, только на широком экране) ---------- */
+
+main { position: relative; }
+
+.va-pass {
+  position: absolute;
+  inset: 0;
+  /* Над содержимым секций: дорожка идёт по полю контейнера и кончается у блока формы. */
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.va-pass__svg { position: absolute; top: 0; left: 0; overflow: visible; }
+.va-pass__ink,
+.va-pass__lime {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 10 12;
+}
+.va-pass__ink { stroke: var(--ink); }
+.va-pass__lime { stroke: var(--lime); }
+.va-pass__ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ---------- 2. Об академии: схема слева, текст справа ---------- */
+
+.va-about { background: var(--chalk); }
+
+.va-about__grid { display: grid; gap: 40px; }
+
+.va-about__text .va-phrase { margin-top: 20px; }
+.va-about__body { margin-top: 16px; max-width: 52ch; }
+.va-about__body + .va-about__body { margin-top: 12px; }
+
+.va-scheme {
+  justify-self: center;
+  width: min(100%, 320px);
+  transition: transform var(--t-card) var(--va-ease);
+}
+.va-scheme__svg { width: 100%; height: auto; overflow: visible; }
+.va-scheme__svg * { vector-effect: non-scaling-stroke; }
+
+.va-scheme__field rect:first-child { fill: var(--paper); }
+.va-scheme__field > * {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.va-scheme__field rect:first-child { fill: var(--paper); }
+.va-scheme__spot { fill: var(--ink); }
+.va-scheme__goal rect,
+.va-scheme__goal path { stroke: var(--ink); stroke-width: 2; }
+.va-scheme__goal path { fill: none; stroke-width: 1; opacity: .5; }
+.va-scheme__net { fill: var(--chalk); transition: fill 300ms ease-out; }
+.va-scheme.is-scored .va-scheme__net { fill: var(--lime); }
+
+.va-scheme__x path {
+  fill: none;
+  stroke: var(--grey);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.va-plan {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.va-plan--run { stroke-dasharray: 7 8; }
+.va-draw {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.va-heads path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.va-heads path.is-on { opacity: 1; }
+
+.va-ghost {
+  fill: none;
+  stroke: var(--grey);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+.va-chip circle {
+  fill: var(--lime);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.va-ball circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.va-ball path { fill: var(--ink); }
+
+/* Ховер секции: схема чуть приподнимается, игроки подсвечены. */
+@media (hover: hover) {
+  .va-about:hover .va-scheme { transform: translateY(-4px) rotate(-1deg); }
+}
+
+@media (min-width: 960px) {
+  .va-about__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(40px, calc(6 * var(--vw)), 96px);
+    align-items: center;
+  }
+  .va-scheme {
+    justify-self: start;
+    width: auto;
+    height: min(calc(calc(100 * var(--svh)) - var(--va-top) - var(--va-bottom)), 600px);
+    aspect-ratio: 400 / 540;
+  }
+  .va-scheme__svg { height: 100%; width: auto; }
+  .va-about__text { padding-right: 24px; }
+}
+@media (min-width: 1200px) {
+  /* Текст чуть правее, чем в A; ширина строк та же. */
+  .va-about__text { padding-left: 48px; }
+}
+@media (min-width: 960px) {
+  .va-about__text .va-phrase { margin-top: clamp(14px, calc(3 * var(--vh)), 28px); }
+  .va-about__body { margin-top: clamp(12px, calc(2.4 * var(--vh)), 24px); }
+}
+
+/* ---------- 3. Группы и расписание: лесенка ---------- */
+
+.va-schedule {
+  --age-w: 0px;
+  --days-w: 0px;
+  overflow: clip;
+  background: var(--paper);
+}
+
+.va-schedule__head { display: grid; gap: 12px; }
+.va-schedule__sub { color: var(--ink); max-width: 40ch; }
+
+.va-ladder-wrap { position: relative; margin-top: 28px; }
+
+.va-ladder {
+  width: 100%;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.va-ladder .day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: background-color var(--t-hover) ease-out, border-color var(--t-hover) ease-out;
+}
+.va-ladder .day + .day { margin-left: 6px; }
+.va-ladder__axis-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Телефон: строка — карточка; возраст и время крупно рядом. */
+@media (max-width: 639.98px) {
+  .va-ladder,
+  .va-ladder tbody { display: block; }
+  .va-ladder colgroup { display: none; }
+  .va-ladder thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .va-ladder tbody { display: grid; gap: 10px; }
+  .va-ladder tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    transition: background-color var(--t-hover) ease-out, border-color var(--t-hover) ease-out;
+  }
+  .va-ladder tbody th {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .va-ladder tbody th span { font-size: 18px; }
+  .va-ladder__track { justify-self: end; }
+  .va-ladder__bar {
+    display: inline-flex;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--lime);
+    font-weight: 700;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  .va-ladder__days { grid-column: 1 / -1; }
+  .va-ladder tr:hover { background: var(--lime-wash); border-color: var(--ink); }
+  .va-ladder tr:hover .day { background: var(--lime); border-color: var(--lime); }
+  .va-cones { display: none; }
+}
+
+/* Планшет и шире: часы сверху, полосы ступенькой, у каждой — время крупно. */
+@media (min-width: 640px) {
+  .va-schedule { --age-w: 120px; --days-w: 124px; }
+  .va-ladder { table-layout: fixed; }
+  .va-ladder__col-age { width: var(--age-w); }
+  .va-ladder__col-days { width: var(--days-w); }
+
+  .va-ladder thead th {
+    padding: 0 0 10px;
+    border-bottom: 1.5px solid var(--ink);
+    color: var(--grey);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-align: left;
+    vertical-align: bottom;
+  }
+  .va-ladder thead th:last-child { padding-left: 20px; }
+
+  .va-ticks {
+    position: relative;
+    display: block;
+    height: 1.2em;
+    color: var(--grey);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+  .va-ticks span { position: absolute; top: 0; transform: translateX(-50%); }
+  .va-ticks span:nth-child(1) { left: 0; transform: none; }
+  .va-ticks span:nth-child(2) { left: 25%; }
+  .va-ticks span:nth-child(3) { left: 50%; }
+  .va-ticks span:nth-child(4) { left: 75%; }
+  .va-ticks span:nth-child(5) { left: 100%; transform: translateX(-100%); }
+
+  .va-ladder tbody th,
+  .va-ladder tbody td {
+    height: 64px;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    transition: background-color var(--t-hover) ease-out;
+  }
+  .va-ladder tbody th {
+    padding-left: 12px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .va-ladder tbody th span { font-size: 16px; font-weight: 500; letter-spacing: .02em; }
+  .va-ladder__days { padding-left: 20px !important; white-space: nowrap; }
+
+  .va-ladder__track {
+    position: relative;
+    /* Сетка часов: 17, 18, 19, 20 и отдельным слоем 21. */
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to left, var(--line) 1px, transparent 1px);
+    background-size: 25% 100%, 100% 100%;
+    background-repeat: repeat-x, no-repeat;
+  }
+  .va-ladder tbody tr { --slot: 0; }
+  .va-ladder tbody tr:nth-child(2) { --slot: 1; }
+  .va-ladder tbody tr:nth-child(3) { --slot: 2; }
+  .va-ladder tbody tr:nth-child(4) { --slot: 3; }
+  .va-ladder__bar {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: calc(var(--slot) * 25% + 4px);
+    width: calc(25% - 8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    background: var(--lime);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    transform-origin: left center;
+    transition: background-color var(--t-hover) ease-out, color var(--t-hover) ease-out, transform 600ms var(--va-ease);
+    transition-delay: 0ms, 0ms, calc(var(--slot) * 90ms);
+  }
+
+  .va-ladder tbody tr:hover > * { background-color: var(--lime-wash); }
+  .va-ladder tbody tr:hover .va-ladder__bar { background: var(--ink); color: var(--lime); transition-delay: 0ms; }
+  .va-ladder tbody tr:hover .day { background: var(--lime); border-color: var(--lime); }
+
+  /* Фишки в конце секции, под отметками часов шкалы. */
+  .va-cones {
+    position: relative;
+    height: 52px;
+    margin: 0 var(--days-w) 0 var(--age-w);
+  }
+  .va-cone {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--i) * 25%);
+    width: 54px;
+    height: 50px;
+    translate: -50% 0;
+    transform-origin: 50% 100%;
+    transition: transform 360ms var(--va-ease), opacity 360ms ease-out;
+    transition-delay: calc(var(--i) * 70ms + 200ms);
+  }
+
+  /* Наведение на группу: фишки её часа подпрыгивают. */
+  .va-schedule:has(tbody tr:nth-child(1):hover) .va-cone:nth-child(-n+2),
+  .va-schedule:has(tbody tr:nth-child(2):hover) .va-cone:nth-child(n+2):nth-child(-n+3),
+  .va-schedule:has(tbody tr:nth-child(3):hover) .va-cone:nth-child(n+3):nth-child(-n+4),
+  .va-schedule:has(tbody tr:nth-child(4):hover) .va-cone:nth-child(n+4) {
+    transform: translateY(-10px) rotate(-4deg);
+    transition-delay: 0ms;
+  }
+
+  /* Появление: полосы выстраиваются лесенкой, фишки встают на часы. */
+  html.js .va-schedule:not(.va-in) .va-ladder__bar { transform: scaleX(0); }
+  html.js .va-schedule:not(.va-in) .va-cone { transform: scale(.2); opacity: 0; }
+}
+
+.va-schedule__note {
+  margin-top: 20px;
+  max-width: 70ch;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+/* Земля секции: фишки ниже текста, не вплотную к нижнему краю. Место под газон (таск 21). */
+.va-ground { position: relative; margin-top: 28px; }
+
+/* Газон секции 3: отдельная полоса сверху на всю ширину (вариант 2, полоса в ~1.8 раза выше, чем на сравнении). */
+.va-schedule { padding-top: 0; --turf-h: 104px; }
+.va-schedule > .va-turf { flex: none; height: var(--turf-h); overflow: hidden; }
+.va-schedule > .va-turf img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; }
+.va-schedule > .container { padding-top: 24px; }
+
+@media (min-width: 960px) {
+  .va-schedule { --age-w: 150px; --days-w: 150px; }
+  .va-schedule__head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: end;
+  }
+  .va-schedule__head .va-h2 { grid-column: 1 / 8; }
+  .va-schedule__sub { grid-column: 8 / 13; padding-bottom: 4px; }
+  .va-ladder-wrap { margin-top: clamp(20px, calc(4.4 * var(--vh)), 44px); }
+  .va-ladder tbody th,
+  .va-ladder tbody td { height: clamp(52px, calc(9 * var(--vh)), 76px); }
+  .va-ladder tbody th { padding-left: 16px; font-size: 30px; }
+  .va-ladder__bar { font-size: 18px; }
+  .va-cones { height: clamp(44px, calc(8 * var(--vh)), 60px); }
+  .va-cone { height: 100%; width: auto; aspect-ratio: 120 / 112; }
+  .va-schedule__note { margin-top: clamp(12px, calc(2.6 * var(--vh)), 24px); }
+  .va-ground { margin-top: clamp(20px, calc(5 * var(--vh)), 48px); }
+  .va-schedule {
+    padding-top: 0;
+    padding-bottom: clamp(16px, calc(3.2 * var(--vh)), 40px);
+    justify-content: flex-start;
+    --turf-h: clamp(100px, calc(18 * var(--vh)), 190px);
+  }
+  .va-schedule .va-ground { margin-top: clamp(14px, calc(3 * var(--vh)), 30px); }
+  .va-schedule > .container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(12px, calc(2.4 * var(--vh)), 28px);
+  }
+}
+
+
+/* ---------- 4. Стоимость: основа B (фон, ценник под углом, стикер, подписи с линиями к фигуре);
+   высота секции и заголовок — как в A; фигура — подросток в белом с первого экрана B ---------- */
+
+.vb-price {
+  overflow: clip;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .035) 0 80px, transparent 80px 160px),
+    var(--pitch);
+  color: var(--on-dark);
+}
+.vb-price :focus-visible { outline-color: var(--lime); }
+.vb-price .va-h2 { color: var(--on-dark); }
+
+.vb-price__grid { display: grid; gap: 40px; }
+.vb-price__offer { display: grid; gap: 28px; justify-items: start; }
+
+/* В зелёном блоке — только цена; подтекст стоит под блоком простым текстом. */
+.vb-tag { position: relative; max-width: 560px; }
+.vb-tag__face {
+  display: grid;
+  gap: 16px;
+  padding: 26px 24px 28px;
+  border-radius: 28px;
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 22px 40px rgb(0 0 0 / .32);
+  transform: rotate(-2.5deg);
+  transition: transform 300ms var(--vb-ease);
+}
+.vb-tag:hover .vb-tag__face { transform: translateY(-4px) rotate(0deg); }
+.vb-tag__sum {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  max-width: none;
+}
+.vb-tag__num {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(52px, 5.4 * var(--vw), 84px);
+  line-height: .86;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.vb-tag__per {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: clamp(22px, 2.2 * var(--vw), 30px);
+  line-height: 1;
+}
+
+.vb-price__text {
+  max-width: 42em;
+  color: var(--on-dark);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.vb-sticker {
+  position: absolute;
+  top: -58px;
+  right: -8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 24px rgb(0 0 0 / .3);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(12deg);
+  transition: transform 400ms var(--vb-ease);
+}
+.vb-sticker > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  border: 2px dashed var(--pitch);
+  border-radius: 50%;
+}
+.vb-tag:hover .vb-sticker { transform: rotate(-6deg) scale(1.06); }
+
+/* Подросток в белом и что входит в цену: подписи вокруг фигуры, к каждой — линия от тела. */
+.vb-price__kid { position: relative; }
+.fx-kid {
+  position: relative;
+  display: grid;
+  gap: 20px;
+}
+.fx-kid__img {
+  width: auto;
+  height: 340px;
+  margin-inline: auto;
+  filter: drop-shadow(0 22px 22px rgb(0 0 0 / .4));
+}
+.fx-kid__lines { display: none; }
+
+.vb-gets { display: grid; gap: 10px; }
+.vb-get {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid rgb(244 247 239 / .28);
+  border-radius: var(--radius-pill);
+  background: rgb(14 20 15 / .55);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background-color var(--t-hover) ease-out, border-color var(--t-hover) ease-out, color var(--t-hover) ease-out;
+}
+.vb-get .icon {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+}
+.vb-get:hover { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.vb-get:hover .icon { background: var(--ink); color: var(--lime); }
+
+/* Телефон: стикер меньше и правее, чтобы не лечь на цену и заголовок. */
+@media (max-width: 639.98px) {
+  .vb-tag { width: 100%; }
+  .vb-sticker { width: 96px; height: 96px; padding: 7px; top: -56px; right: -4px; font-size: 12px; }
+  /* Подтекст цены — не больше четырёх строк на 375 px (заказчик: «не больше чем 4 строчки»). */
+  .vb-price__text { max-width: none; margin-inline: -10px; font-size: 12px; line-height: 1.45; letter-spacing: -0.01em; }
+}
+
+@media (min-width: 640px) {
+  /* Справа в блоке — место под стикер, как в B, где блок был шире из-за подтекста. */
+  .vb-tag__face { padding: 32px 128px 34px 36px; }
+  .vb-sticker { width: 132px; height: 132px; font-size: 16px; top: -66px; right: -30px; }
+  .fx-kid__img { height: 420px; }
+}
+
+@media (min-width: 960px) {
+  .vb-price__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: center;
+  }
+  .vb-price__offer { grid-column: 1 / span 7; gap: clamp(20px, 4.4 * var(--vh), 32px); }
+  /* Ценник по ширине цены, а не колонки. */
+  .vb-tag { width: fit-content; margin-top: clamp(4px, 1.4 * var(--vh), 12px); }
+  .vb-price__kid { grid-column: 8 / -1; }
+
+  /* Кадр фигуры — во всю высоту секции; подписи и линии стоят в долях кадра. */
+  .fx-kid {
+    display: block;
+    height: min(calc(100 * var(--svh) - var(--va-top) - var(--va-bottom)), 600px);
+    aspect-ratio: 1792 / 2000;
+    margin-left: auto;
+  }
+  .fx-kid__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .fx-kid__lines {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .fx-line {
+    fill: none;
+    stroke: rgb(244 247 239 / .6);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .fx-dot { fill: var(--lime); stroke: var(--pitch); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+  /* Подпись прижата правым краем к началу своей линии (координаты линии — viewBox 896 × 1000). */
+  .vb-gets { display: block; }
+  .vb-get {
+    position: absolute;
+    width: max-content;
+    max-width: 240px;
+    transform: translateY(-50%);
+  }
+  .vb-get--1 { right: calc(100% - 170 / 896 * 100%); top: 20.5%; }
+  .vb-get--2 { right: calc(100% - 188 / 896 * 100%); top: 45%; }
+  .vb-get--3 { right: calc(100% - 452 / 896 * 100%); top: 90.5%; }
+}
+
+/* Подписи выезжают к фигуре, линии проявляются, когда секция в кадре (класс ставит final.js). */
+@media (prefers-reduced-motion: no-preference) {
+  .vb-armed:not(.is-in) .vb-get { opacity: 0; translate: -16px 0; }
+  .vb-armed:not(.is-in) .fx-kid__img { opacity: 0; translate: 0 30px; }
+  .vb-armed:not(.is-in) .fx-line,
+  .vb-armed:not(.is-in) .fx-dot { opacity: 0; }
+  .vb-get, .fx-kid__img, .fx-line, .fx-dot { transition: opacity 600ms var(--vb-ease), translate 600ms var(--vb-ease), background-color var(--t-hover) ease-out, border-color var(--t-hover) ease-out, color var(--t-hover) ease-out; }
+  .vb-price__kid.is-in .vb-get--1, .vb-price__kid.is-in .fx-line--1, .vb-price__kid.is-in .fx-dot--1 { transition-delay: 240ms, 240ms, 0s, 0s, 0s; }
+  .vb-price__kid.is-in .vb-get--2, .vb-price__kid.is-in .fx-line--2, .vb-price__kid.is-in .fx-dot--2 { transition-delay: 380ms, 380ms, 0s, 0s, 0s; }
+  .vb-price__kid.is-in .vb-get--3, .vb-price__kid.is-in .fx-line--3, .vb-price__kid.is-in .fx-dot--3 { transition-delay: 520ms, 520ms, 0s, 0s, 0s; }
+}
+
+/* ---------- 5. Как записаться (версия A), две части:
+   слева заголовок и контакты одним столбиком, справа описание и форма (ниже и шире, чем в A) ---------- */
+
+.va-signup { background: var(--lime-wash); }
+
+/* Телефон и планшет — порядок A: заголовок, описание, контакты, форма. */
+.va-signup__grid { display: grid; gap: 32px; }
+.va-signup__side,
+.va-signup__main { display: contents; }
+.va-signup__side > .va-h2 { order: 1; }
+.va-signup__head { order: 2; margin-top: -16px; }
+.va-contacts { order: 3; }
+.va-form { order: 4; }
+
+.va-signup__lead { max-width: 44ch; }
+.va-signup__start {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-weight: 700;
+}
+.va-signup__start .icon { width: 22px; height: 22px; }
+
+.va-contacts { display: grid; gap: 10px; }
+.contact-card.va-contact {
+  min-height: 64px;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 20px;
+}
+.va-contact .contact-card__icon { width: 44px; height: 44px; }
+.va-contact .contact-card__icon .icon { width: 20px; height: 20px; }
+.va-contact .contact-card__label { font-size: 12px; }
+.va-contact .contact-card__value { font-size: 16px; }
+.va-contact--wa .contact-card__icon { background: var(--lime); border-color: var(--lime); }
+/* Подъём — у содержимого, сама карточка стоит. */
+.contact-card.va-contact:hover { transform: none; }
+.va-contact > span { transition: transform var(--t-card) var(--va-ease); }
+.va-contact:hover > span:last-child { transform: translateX(4px); }
+
+/* Поля заметнее: свой фон, явная граница, яркий фокус. */
+.va-form {
+  --field-bg: var(--paper);
+  display: grid;
+  gap: 16px;
+}
+.va-form .field__label { font-size: 14px; font-weight: 700; }
+.va-form .field__label small { font-size: 13px; font-weight: 500; }
+.va-form .field__input {
+  height: 54px;
+  border: 1.5px solid rgb(14 20 15 / .38);
+  box-shadow: 0 1px 0 rgb(14 20 15 / .04), 0 4px 12px rgb(14 20 15 / .05);
+}
+.va-form .field__input:hover { border-color: var(--ink); }
+.va-form .field__input:focus,
+.va-form .field__input:focus-visible {
+  border-color: var(--ink);
+  border-width: 2px;
+  box-shadow: 0 0 0 4px var(--lime);
+}
+.va-form .field__input[aria-invalid="true"] { border-color: var(--error); }
+.va-submit { margin-top: 6px; }
+
+/* Мяч пунктира пришёл к форме: круг со стрелкой на кнопке отзывается. */
+@keyframes va-arrive {
+  0% { box-shadow: 0 0 0 0 rgb(14 20 15 / .5); }
+  100% { box-shadow: 0 0 0 16px rgb(14 20 15 / 0); }
+}
+.va-submit.is-reached .btn-arrow { animation: va-arrive 700ms var(--va-ease) 1; }
+
+@media (min-width: 640px) {
+  .va-form { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .va-form__wide { grid-column: 1 / -1; }
+  .va-contacts { grid-template-columns: 1fr 1fr; }
+  .va-contact--wide { grid-column: 1 / -1; }
+}
+
+@media (min-width: 960px) {
+  .va-signup__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+    column-gap: clamp(40px, 6 * var(--vw), 88px);
+    align-items: center;
+  }
+  .va-signup__side,
+  .va-signup__main { display: block; }
+  .va-signup__head { margin-top: 0; }
+  .va-signup__side .va-contacts {
+    grid-template-columns: 1fr;
+    margin-top: clamp(16px, 3.6 * var(--vh), 32px);
+  }
+  .va-contact--wide { grid-column: auto; }
+  .va-signup__lead { max-width: 52ch; }
+  .va-signup__start { margin-top: clamp(8px, 1.6 * var(--vh), 14px); }
+  .va-form {
+    margin-top: clamp(16px, 3.6 * var(--vh), 32px);
+    padding: clamp(20px, 4 * var(--vh), 36px);
+    border-radius: var(--radius-sheet);
+    background: var(--paper);
+    box-shadow: 0 16px 40px rgb(14 20 15 / .07);
+    --field-bg: var(--chalk);
+  }
+}
+
+/* ---------- 6. Тренер (версия A) ---------- */
+
+.va-coach { background: var(--paper); }
+
+.va-coach__grid { display: grid; gap: 40px; }
+
+.va-coach__name {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.va-coach__bio { margin-top: 12px; max-width: 54ch; }
+
+.va-coach__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.va-stat {
+  display: grid;
+  gap: 2px;
+  min-width: 150px;
+  padding: 14px 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  transition: border-color var(--t-card) ease-out, background-color var(--t-card) ease-out;
+}
+.va-stat dt {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.va-stat__num {
+  font-weight: 700;
+  font-size: 48px;
+  line-height: .9;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.va-stat dd { color: var(--grey); font-size: 14px; font-weight: 500; }
+.va-stat:hover { border-color: var(--ink); background: var(--lime-wash); }
+
+/* Фото в рамке: за ним лаймовая плашка, при наведении она поворачивается. */
+.va-coach__photo {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 360px);
+  aspect-ratio: 2 / 3;
+}
+.va-coach__photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sheet);
+  background: var(--lime);
+  transform: rotate(4deg);
+  transition: transform 400ms var(--va-ease);
+}
+.va-coach__photo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sheet);
+  border: 1.5px solid var(--ink);
+}
+.va-coach__photo:hover::before { transform: rotate(7deg) translate(6px, 4px); }
+
+@media (min-width: 960px) {
+  .va-coach__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: center;
+  }
+  .va-coach__text { grid-column: 1 / 7; }
+  .va-coach__name { margin-top: clamp(12px, calc(2.6 * var(--vh)), 24px); font-size: clamp(22px, min(calc(2 * var(--vw)), calc(4.2 * var(--vh))), 30px); }
+  .va-coach__bio { margin-top: clamp(10px, calc(2 * var(--vh)), 16px); }
+  .va-coach__stats { margin-top: clamp(16px, calc(3.4 * var(--vh)), 32px); }
+  .va-stat__num { font-size: clamp(40px, calc(8 * var(--vh)), 60px); }
+  .va-coach__photo {
+    grid-column: 8 / 13;
+    justify-self: center;
+    width: auto;
+    height: min(calc(calc(100 * var(--svh)) - var(--va-top) - var(--va-bottom) - 16px), 640px);
+  }
+}
+
+
+/* ---------- 7. Финал (версия B): центр поля. По высоте — только место под данные ---------- */
+
+.vb-final {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 0 56px;
+  background: repeating-linear-gradient(90deg, var(--vb-field) 0 10%, var(--vb-field-2) 10% 20%);
+  color: var(--vb-on-field);
+}
+.vb-final__pitch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.vb-final__pitch path,
+.vb-final__pitch circle {
+  fill: none;
+  stroke: var(--vb-pitch-line);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.vb-final__half { opacity: .55; }
+
+.vb-final__grid {
+  position: relative;
+  display: grid;
+  gap: 32px;
+  justify-items: center;
+  text-align: center;
+}
+.vb-final__center { display: grid; gap: 20px; justify-items: center; }
+.vb-final__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 6 * var(--vw), 76px);
+  line-height: .9;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  max-width: none;
+}
+
+.vb-final__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+}
+.vb-final a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  color: var(--vb-on-field);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background-color var(--t-hover) ease-out, color var(--t-hover) ease-out;
+}
+.vb-final a .icon { width: 20px; height: 20px; color: var(--lime); }
+.vb-final a:hover { background: rgb(255 255 255 / .12); }
+.vb-final a:focus-visible { outline-color: var(--lime); }
+.vb-final .btn-primary { color: var(--ink); font-size: 13px; padding: 6px 6px 6px 24px; font-weight: 700; }
+.vb-final .btn-primary .icon { color: var(--paper); }
+.vb-final .btn-primary:hover { background: var(--lime); }
+
+.vb-final__place { display: grid; gap: 6px; justify-items: center; }
+.vb-final__note,
+.vb-final__copy { color: var(--vb-on-field-muted); font-size: 14px; }
+
+@media (min-width: 960px) {
+  .vb-final { padding: 40px 0; }
+  .vb-final__grid {
+    grid-template-columns: 1fr minmax(360px, auto) 1fr;
+    align-items: center;
+    gap: 32px;
+  }
+  .vb-final__links { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-start; justify-self: start; }
+  .vb-final__center { grid-column: 2; grid-row: 1; }
+  .vb-final__place { grid-column: 3; grid-row: 1; justify-items: end; justify-self: end; text-align: right; max-width: 300px; }
+  .vb-final__place a { text-align: right; }
+}
+
+/* Круг центра поля дорисовывается, когда финал в кадре (класс ставит final.js). */
+@media (prefers-reduced-motion: no-preference) {
+  .vb-final__ring { stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1400ms var(--vb-ease); }
+  .vb-armed.vb-final__ring:not(.is-in) { stroke-dashoffset: 100; }
+}
+
+/* Узкий финал: разметка поля легла бы на текст — остаются только полосы газона. */
+@media (max-width: 639.98px) {
+  .vb-final__pitch { display: none; }
+}
+
+/* ---------- Кнопки: заливка кругом от точки входа (v1, reference/main-button-animation.md) ----------
+   Одна анимация для всех кнопок записи и отправки на странице. Класс .is-origin ставит final.js. */
+
+[data-origin].is-origin {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+[data-origin].is-origin > :not(.origin-fill) {
+  position: relative;
+  z-index: 1;
+}
+.origin-fill {
+  position: absolute;
+  z-index: 0;
+  left: var(--ox, 50%);
+  top: var(--oy, 50%);
+  width: var(--od, 0px);
+  height: var(--od, 0px);
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 500ms var(--va-ease);
+  pointer-events: none;
+}
+.is-origin.is-filled > .origin-fill { transform: translate(-50%, -50%) scale(1); }
+
+.btn-primary.is-origin {
+  transition:
+    color 300ms var(--va-ease),
+    transform var(--t-hover) ease-out;
+}
+.btn-primary.is-origin:hover { background: var(--lime); transform: none; }
+.btn-primary.is-origin .btn-arrow {
+  transition:
+    transform var(--t-hover) ease-out,
+    background-color 300ms var(--va-ease),
+    color 300ms var(--va-ease);
+}
+.btn-primary.is-origin.is-filled { color: var(--on-dark); }
+.btn-primary.is-origin.is-filled .btn-arrow {
+  background: var(--lime);
+  color: var(--ink);
+  transform: translateX(4px) rotate(-45deg);
+}
+.btn-primary.is-origin.is-pressed {
+  transform: scale(.985);
+  transition-duration: 300ms, var(--t-fast);
+}
+/* На тёмных секциях (первый экран, стоимость, финал) заливка светлая, иначе круг сливается с фоном. */
+:is(.va-hero, .vb-price, .vb-final) .btn-primary .origin-fill { background: var(--paper); }
+:is(.va-hero, .vb-price, .vb-final) .btn-primary.is-origin.is-filled { color: var(--ink); }
+:is(.va-hero, .vb-price, .vb-final) .btn-primary.is-origin.is-filled .btn-arrow { background: var(--ink); color: var(--lime); }
+
+/* Кнопки чуть компактнее, чем в v1 (60 → 54 px). */
+.btn-primary { min-height: 54px; padding-left: 24px; }
+.btn-primary .btn-arrow { width: 40px; height: 40px; }
+
+
+/* ---------- Без движения: сцены в конечном состоянии ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .va-kid { animation: none; }
+  .va-display .va-line { animation: none; }
+  .va-fact:hover .va-fact__icon,
+  .va-about:hover .va-scheme,
+  .va-coach__photo:hover::before,
+  .va-contact:hover > span:last-child { transform: none; }
+  .va-coach__photo:hover::before { transform: rotate(4deg); }
+  .va-ladder__bar,
+  .va-cone { transition: background-color var(--t-hover) ease-out, color var(--t-hover) ease-out; }
+  html.js .va-schedule:not(.va-in) .va-ladder__bar,
+  html.js .va-schedule:not(.va-in) .va-cone { transform: none; opacity: 1; }
+  .va-schedule .va-cone { transform: none !important; }
+  .va-submit.is-reached .btn-arrow { animation: none; }
+  .vb-tag:hover .vb-tag__face { transform: rotate(-2.5deg); }
+  .vb-tag:hover .vb-sticker { transform: rotate(12deg); }
+  .origin-fill { transition: none; }
+  .btn-primary.is-origin,
+  .btn-primary.is-origin .btn-arrow { transition: none; }
+  .btn-primary.is-origin.is-pressed { transform: none; }
+  .btn-primary.is-origin.is-filled .btn-arrow { transform: none; }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="58 18 164 164" width="164" height="164" role="img" aria-label="Мяч">
+  <!-- Ferta Ball, вариант 3: мяч по центру кадра без штрихов, из assets/img/ball.svg: плоская заливка, обводка #0E140F 2.5 px без масштабирования, заливки lime / paper / chalk. Перекрасить в варианте — CSS на инлайн-копии. -->
+  <defs><clipPath id="v3-ball-clip"><circle cx="140" cy="100" r="78"/></clipPath></defs>
+        <circle cx="140" cy="100" r="78" fill="#F3F5EE"/>
+  <g clip-path="url(#v3-ball-clip)">
+  <circle cx="130" cy="90" r="74" fill="#FFFFFF"/>
+  <polygon points="166.5,39.5 175.3,12.6 203.5,12.6 212.2,39.5 189.4,56" fill="#C6F24E" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="205.8,106.5 234,106.5 242.7,133.4 219.9,150 197.1,133.4" fill="#C6F24E" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="154.1,164.6 162.8,191.4 140,208 117.2,191.4 125.9,164.6" fill="#C6F24E" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="82.9,133.4 60.1,150 37.3,133.4 46,106.5 74.2,106.5" fill="#C6F24E" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="90.6,56 67.8,39.5 76.5,12.6 104.7,12.6 113.5,39.5" fill="#C6F24E" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M140 54 L166.5 39.5" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M183.7 85.8 L189.4 56" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M183.7 85.8 L205.8 106.5" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M167 137.2 L197.1 133.4" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M167 137.2 L154.1 164.6" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M113 137.2 L125.9 164.6" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M113 137.2 L82.9 133.4" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M96.3 85.8 L74.2 106.5" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M96.3 85.8 L90.6 56" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M140 54 L113.5 39.5" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M140 78 L140 54" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M160.9 93.2 L183.7 85.8" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M152.9 117.8 L167 137.2" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M127.1 117.8 L113 137.2" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M119.1 93.2 L96.3 85.8" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="140,78 160.9,93.2 152.9,117.8 127.1,117.8 119.1,93.2" fill="#C6F24E" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </g>
+  <circle cx="140" cy="100" r="78" fill="none" stroke="#0E140F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
